@@ -309,6 +309,13 @@ Desde la 1.2, **al iniciar y al cerrar** NOVA mira en GitHub ([github.com/0zzyt0
 
 También puedes contestar por voz («sí», «no», «al cerrar»). Si no contestas y cierras, te lo pregunta en una ventana al salir. Tus datos, ajustes y comandos se conservan. Se desactiva y se busca a mano en **Ajustes › Actualizaciones de NOVA AI**.
 
+## 7 unvicies. Novedades de la versión 2.1.8: Nova presenta STAR CITIZEN QUIZ!
+
+- **Puente con STAR CITIZEN QUIZ!:** Nova puede presentar el concurso y el sorteo de la app del canal de Twitch. Lee las preguntas, avisa de los últimos segundos y anuncia la respuesta, el podio y el ganador. QUIZ! escribe las frases y Nova solo las dice: no pasan por la IA, el chat de Twitch no puede darle órdenes y Nova no decide nada del concurso.
+- **Cómo se enlaza:** en NOVA, **Ajustes › 🏆 QUIZ!**, enciende el puente y pulsa **COPIAR LA CLAVE**. En QUIZ!, módulo **NOVA-AI**, pega la clave y pon el mismo puerto. **PROBAR LA VOZ** comprueba que Nova habla.
+- **Puerto personalizable:** 2957 de serie, de 1024 a 65535. Si otro programa ya lo usa, NOVA lo dice en rojo («No se pudo abrir el puerto…»): pon otro y el mismo en QUIZ!.
+- **Seguridad:** apagado de serie; solo escucha en este PC (127.0.0.1); rechaza navegadores; la clave no se ve en pantalla (la ventana puede salir en directo) y no va en las copias de seguridad. **NUEVA CLAVE** invalida la anterior.
+
 ## 7 vicies. Novedades de la versión 2.1.7: menús reorganizados
 
 - **Menú más corto:** la pestaña **Nova** desaparece. **Voz** y **Escucha** están en **Ajustes › Voz y audio**; **Identidad**, **Modo reposo** e **Inteligencia** en **Ajustes › ADN e Inteligencia**; **Pantalla**, **Fuentes** y **Discord** también pasan a **Ajustes** (el icono de Ajustes es ahora un engranaje).

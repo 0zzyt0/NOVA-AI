@@ -40,7 +40,7 @@ Todas las peticiones llevan la cabecera `Authorization: Bearer <clave>`. Las res
 Devuelve:
 
 ```json
-{"ok": true, "protocolo": 1, "app": "NOVA AI", "version": "2.1.7", "hablando": false}
+{"ok": true, "protocolo": 1, "app": "NOVA AI", "version": "2.1.8", "hablando": false}
 ```
 
 ### `POST /quiz/v1/decir`
