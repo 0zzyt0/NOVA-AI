@@ -1751,6 +1751,11 @@ class Nova:
         self.on_message(self.settings.get("nombre_asistente"), text + (f"   ·{model}" if model else ""))
         self.tts.say(spoken or text)
 
+    def say_external(self, text: str) -> None:
+        """Frase ya escrita por otra aplicación de este PC (puente con STAR CITIZEN QUIZ!).
+        Solo se dice y se enseña en la cabina: no pasa por la IA ni ejecuta nada. Ya viene en el idioma bueno."""
+        self._say(text, translated=True)
+
     # ----------------------------------------------------------------- otros
     def preview_voice(self) -> bool:
         # v2.0: en tu idioma y con nombres del juego, para oír cómo los pronuncia

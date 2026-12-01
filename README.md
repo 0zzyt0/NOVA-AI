@@ -11,7 +11,7 @@
 <h1 align="center">NOVA AI</h1>
 <p align="center"><b>Voice flight assistant for Star Citizen</b> · English · <a href="README.es.md">Español</a><br>
 She listens, answers with a natural voice, presses your game keys for you and knows what's happening in your game.<br>
-<i>Version 2.1.7 · Windows 10/11 · English, español, català, français, Deutsch · completely free and open source</i></p>
+<i>Version 2.1.8 · Windows 10/11 · English, español, català, français, Deutsch · completely free and open source</i></p>
 
 <p align="center">
   <a href="../../releases/latest">Release page &amp; PDF manuals</a> ·
@@ -55,6 +55,11 @@ Star Citizen asks for a lot of hands: stick, throttle, mouse, keyboard shortcuts
 For example, with one hand on the stick: *"Nova, flight ready"*, *"request takeoff"*, *"raise landing gear"* and, in combat, *"flares"* or *"next attacker"*, without ever letting go. Flying and aiming still need a stick, mouse or controller; Nova takes care of almost everything else. If you use NOVA AI for accessibility and something is missing, please tell us in [Issues](../../issues): it's a priority.
 
 ## What's new in 2.1
+
+### 2.1.8: Nova hosts STAR CITIZEN QUIZ!
+
+- **Bridge with STAR CITIZEN QUIZ!** (the Twitch channel's quiz and giveaway app): Nova reads the questions, warns about the last seconds and announces the answer, the podium and the giveaway winner. QUIZ! sends her ready-made lines and Nova only speaks them: they never go through the AI and Twitch chat can't give her orders.
+- Turn it on in **Settings › 🏆 QUIZ!**, with a **custom port** (2957 by default; change it if another program uses it) and a **pairing key** (COPY THE KEY and paste it into QUIZ!). Off by default, it only listens on this PC, and the key is never shown on screen nor included in backups. Details in [`docs/PUENTE_QUIZ.md`](docs/PUENTE_QUIZ.md) (in Spanish).
 
 ### 2.1.7: a tidier window, animated logos and the last Cockpit session
 
@@ -307,6 +312,8 @@ Signing only runs once SignPath is configured for the project; without it, the w
 | `recursos/logos/` | Overlay logos: static (`*.png`) and animated (`animados/*.webp`, made with `build/generar_logos_animados.py`) |
 | `datos/comandos.json` | Factory voice commands (Spanish), plus `datos/comandos.<language>.json` with their phrases in each language |
 | `NORMAS_Y_PRIVACIDAD*.md` | Terms of use and Privacy policy in the five languages |
+| `core/quiz_bridge.py` | Local bridge with STAR CITIZEN QUIZ!: NOVA speaks the contest lines (see `docs/PUENTE_QUIZ.md`, in Spanish) |
+| `tests/` | Standard-library tests: `python -m unittest discover -s tests` |
 
 ## Privacy
 

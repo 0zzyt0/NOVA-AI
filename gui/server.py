@@ -67,6 +67,7 @@ class UIServer:
             log.exception("Cuestionario")
         self.tray_ok = lambda: False
         self.httpd: ThreadingHTTPServer | None = None
+        self.quiz_bridge = None  # puente con STAR CITIZEN QUIZ! (lo pone nova.py)
         nova.on_message = self._on_message
         nova.on_ui = self._on_ui
         nova.open_manual = self.api_open_manual
@@ -266,7 +267,7 @@ class UIServer:
     def api_state(self) -> dict:
         n, s = self.nova, self.nova.settings
         return {
-            "settings": {k: s.get(k) for k in DEFAULTS if k != "claves"},
+            "settings": {k: s.get(k) for k in DEFAULTS if k not in ("claves", "quiz_puente_clave")},
             "keys_set": {p: bool(s.key_for(p)) for p in PROVIDERS},
             "motores": self.api_engines(),
             "controles_preguntas": list(self.nova.controls.pending.values()),
@@ -304,6 +305,28 @@ class UIServer:
             "bandeja": bool(self.tray_ok()),
             "cuestionario": self.api_survey(),
         }
+
+    # --- puente con STAR CITIZEN QUIZ! (core/quiz_bridge.py)
+    def _bridge(self):
+        if self.quiz_bridge is None:
+            raise ValueError("El puente con STAR CITIZEN QUIZ! no está disponible")
+        return self.quiz_bridge
+
+    def api_quiz_bridge(self) -> dict:
+        return self._bridge().status()
+
+    def api_quiz_bridge_set(self, activo: bool, puerto: int | None = None) -> dict:
+        return self._bridge().configure(bool(activo), puerto)
+
+    def api_quiz_bridge_key(self, nueva: bool = False) -> dict:
+        """La clave solo sale de NOVA cuando la pides (COPIAR o NUEVA CLAVE): la ventana puede salir en directo."""
+        b = self._bridge()
+        return {"clave": b.rotate_key() if nueva else b.key(), "estado": b.status()}
+
+    def api_quiz_bridge_test(self) -> bool:
+        self.nova.say_external(i18n.tr("Atención, ciudadanos. Aquí NOVA, presentadora del QUIZ! "
+                                       "Enlace con el concurso preparado."))
+        return True
 
     # --- cabina
     def api_send_text(self, text: str) -> bool:
@@ -491,8 +514,8 @@ class UIServer:
 
     # --- ajustes
     def api_set(self, key: str, value):
-        if key not in DEFAULTS or key == "claves":
-            raise ValueError(f"Ajuste desconocido: {key}")
+        if key not in DEFAULTS or key in ("claves", "quiz_puente", "quiz_puente_puerto", "quiz_puente_clave"):
+            raise ValueError(f"Ajuste desconocido: {key}")  # el puente QUIZ! tiene sus propias funciones
         default = DEFAULTS[key]
         if isinstance(default, bool):
             value = bool(value)

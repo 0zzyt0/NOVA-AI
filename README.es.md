@@ -11,7 +11,7 @@
 <h1 align="center">NOVA AI</h1>
 <p align="center"><b>Asistente de vuelo por voz para Star Citizen</b> · <a href="README.md">English</a> · Español<br>
 Te escucha, te responde con voz natural, pulsa las teclas del juego por ti y sabe qué está pasando en tu partida.<br>
-<i>Versión 2.1.7 · Windows 10/11 · español, English, català, français, Deutsch · todo gratis y de código abierto</i></p>
+<i>Versión 2.1.8 · Windows 10/11 · español, English, català, français, Deutsch · todo gratis y de código abierto</i></p>
 
 <p align="center">
   <a href="LEEME.md">Guía completa (LEEME)</a> ·
@@ -55,6 +55,11 @@ Star Citizen pide muchas manos: palanca, acelerador, ratón, atajos de teclado, 
 Un ejemplo: con una sola mano en la palanca, *«Nova, listo para volar»*, *«pide permiso para despegar»*, *«sube el tren»* y, en combate, *«bengalas»* o *«siguiente atacante»*, sin soltarla nunca. Pilotar y apuntar siguen necesitando palanca, ratón o mando; Nova se encarga de casi todo lo demás. Si usas NOVA AI por accesibilidad y echas algo en falta, cuéntalo en [Issues](../../issues): es una prioridad.
 
 ## Novedades de la 2.1
+
+### 2.1.8: Nova presenta STAR CITIZEN QUIZ!
+
+- **Puente con STAR CITIZEN QUIZ!** (la app de concursos y sorteos del canal de Twitch): Nova lee las preguntas, avisa de los últimos segundos y anuncia la respuesta, el podio y el ganador del sorteo. QUIZ! le manda las frases ya escritas y Nova solo las dice: no pasan por la IA y el chat de Twitch no puede darle órdenes.
+- Se enciende en **Ajustes › 🏆 QUIZ!**, con **puerto personalizable** (2957 de serie; cámbialo si otro programa lo usa) y **clave de emparejamiento** (COPIAR LA CLAVE y pegarla en QUIZ!). Apagado de serie, solo escucha en este PC y la clave no se enseña en pantalla ni va en las copias de seguridad. Detalles en [`docs/PUENTE_QUIZ.md`](docs/PUENTE_QUIZ.md).
 
 ### 2.1.7: ventana más ordenada, logos animados y última sesión de Cabina
 
@@ -301,6 +306,8 @@ Las versiones públicas se compilan con **GitHub Actions** ([`.github/workflows/
 | `recursos/logos/` | Logos del overlay: fijos (`*.png`) y animados (`animados/*.webp`, hechos con `build/generar_logos_animados.py`) |
 | `datos/comandos.json` | Comandos de voz de fábrica (español) y `datos/comandos.<idioma>.json` con sus frases en cada idioma |
 | `NORMAS_Y_PRIVACIDAD*.md` | Normas de uso y Política de privacidad en los cinco idiomas |
+| `core/quiz_bridge.py` | Puente local con STAR CITIZEN QUIZ!: NOVA dice las frases del concurso (ver `docs/PUENTE_QUIZ.md`) |
+| `tests/` | Pruebas con la biblioteca estándar: `python -m unittest discover -s tests` |
 
 ## Privacidad
 

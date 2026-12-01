@@ -26,8 +26,9 @@ PARTS: dict[str, tuple[str, list[str]]] = {
 LOCAL_KEYS = ("juego_carpeta", "gamelog_ruta", "actionmaps_ruta", "globalini_ruta", "traduccion_instalada",
               "dispositivo_entrada", "dispositivo_salida", "overlay_monitor", "overlay_logo_ruta",
               "base_aplicada", "migrado_2_0", "migrado_2_1_5", "claves_fabrica_quitadas",
-              "controles_estado", "controles_al_cerrar", "controles_diferido", "copias_ruta", "copia_nova_ultima")
-SECRET_KEYS = ("claves", "discord_webhook", "motherlode_clave")
+              "controles_estado", "controles_al_cerrar", "controles_diferido", "copias_ruta", "copia_nova_ultima",
+              "quiz_puente", "quiz_puente_puerto")
+SECRET_KEYS = ("claves", "discord_webhook", "motherlode_clave", "quiz_puente_clave")
 MAX_FILE = 200 * 1024 * 1024
 
 

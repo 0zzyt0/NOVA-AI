@@ -14,7 +14,7 @@ import os
 import threading
 from pathlib import Path
 
-VERSION = "2.1.7"
+VERSION = "2.1.8"
 APP_NAME = "NOVA AI"
 APP_DIR = Path(__file__).resolve().parent.parent
 FACTORY_DIR = APP_DIR / "datos"  # archivos de fábrica que vienen con el programa (solo lectura)
@@ -158,6 +158,10 @@ DEFAULTS: dict = {
     "nombre_piloto": "",
     "perfil_auto": True,
     "motherlode_clave": "",  # 2.0.3: clave gratuita de cryon.rocks (minería); nunca va en las copias de seguridad  # v2.0.1: anotar naves, misiones y planos en lo_que_sabe_de_ti.txt
+    # --- Puente con STAR CITIZEN QUIZ! (core/quiz_bridge.py): NOVA dice las frases del concurso ---
+    "quiz_puente": False,  # apagado de fábrica
+    "quiz_puente_puerto": 2957,  # solo en 127.0.0.1
+    "quiz_puente_clave": "",  # clave de emparejamiento; la genera NOVA y nunca va en las copias de seguridad
     "tratamiento": "señor",
     "asistente_completado": False,  # False = al abrir sale la ventana de configuración inicial
     "nombre_variantes": [],  # cómo escribe Whisper el nombre cuando TÚ lo dices (aprendido)
@@ -405,6 +409,8 @@ class Settings:
             kept = {k: self.data[k] for k in self.KEEP_ON_RESET if k in self.data}
             if keep_keys and self.data.get("motherlode_clave"):
                 kept["motherlode_clave"] = self.data["motherlode_clave"]  # 2.0.3
+            if keep_keys and self.data.get("quiz_puente_clave"):
+                kept["quiz_puente_clave"] = self.data["quiz_puente_clave"]  # puente QUIZ!: no hace falta emparejar otra vez
             self.data = copy.deepcopy(DEFAULTS)
             self.data.update(kept)
             self.data["claves"].update(keys)
