@@ -301,6 +301,8 @@ Las versiones públicas se compilan con **GitHub Actions** ([`.github/workflows/
 | `recursos/logos/` | Logos del overlay: fijos (`*.png`) y animados (`animados/*.webp`, hechos con `build/generar_logos_animados.py`) |
 | `datos/comandos.json` | Comandos de voz de fábrica (español) y `datos/comandos.<idioma>.json` con sus frases en cada idioma |
 | `NORMAS_Y_PRIVACIDAD*.md` | Normas de uso y Política de privacidad en los cinco idiomas |
+| `core/quiz_bridge.py` | Puente local con STAR CITIZEN QUIZ!: NOVA dice las frases del concurso (ver `docs/PUENTE_QUIZ.md`) |
+| `tests/` | Pruebas con la biblioteca estándar: `python -m unittest discover -s tests` |
 
 ## Privacidad
 

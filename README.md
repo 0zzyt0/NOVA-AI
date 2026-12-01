@@ -307,6 +307,8 @@ Signing only runs once SignPath is configured for the project; without it, the w
 | `recursos/logos/` | Overlay logos: static (`*.png`) and animated (`animados/*.webp`, made with `build/generar_logos_animados.py`) |
 | `datos/comandos.json` | Factory voice commands (Spanish), plus `datos/comandos.<language>.json` with their phrases in each language |
 | `NORMAS_Y_PRIVACIDAD*.md` | Terms of use and Privacy policy in the five languages |
+| `core/quiz_bridge.py` | Local bridge with STAR CITIZEN QUIZ!: NOVA speaks the contest lines (see `docs/PUENTE_QUIZ.md`, in Spanish) |
+| `tests/` | Standard-library tests: `python -m unittest discover -s tests` |
 
 ## Privacy
 

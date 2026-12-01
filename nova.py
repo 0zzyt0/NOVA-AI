@@ -110,6 +110,17 @@ def main() -> None:
     overlay = Overlay(settings, nova.state)
     server = UIServer(nova, overlay, session)
     url = server.start()
+    # Puente con STAR CITIZEN QUIZ!: apagado de fábrica; solo dice frases ya escritas (ver core/quiz_bridge.py)
+    from core.config import VERSION
+    from core.quiz_bridge import QuizBridge
+
+    quiz_bridge = QuizBridge(settings, speak=nova.say_external, silence=nova.tts.stop,
+                             speaking=nova.tts.busy, version=VERSION)
+    server.quiz_bridge = quiz_bridge
+    try:
+        quiz_bridge.apply()
+    except Exception:  # noqa: BLE001  NOVA arranca igual
+        log.exception("Puente QUIZ!")
     stopping = threading.Event()
     window: dict = {"proc": None, "started": time.time(), "hidden": False, "avisado": False}
     tray = None
@@ -175,6 +186,7 @@ def main() -> None:
                 log.exception("Actualización al cerrar")
             if tray is not None:
                 tray.stop()  # sin icono fantasma en la bandeja
+            quiz_bridge.close()
             overlay.stop()
             nova.holo.stop()
             nova.tts.stop()

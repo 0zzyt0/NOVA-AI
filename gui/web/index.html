@@ -357,6 +357,7 @@
         <button data-sub="pantalla">🖥 Pantalla</button>
         <button data-sub="fuentes">🌐 Fuentes</button>
         <button data-sub="discord">📡 Discord</button>
+        <button data-sub="quiz">🏆 QUIZ!</button>
         <button data-sub="copias">💾 Copias y archivos</button>
         <button data-sub="reset">⚠ Empezar de cero</button>
       </div>
@@ -731,6 +732,18 @@
           <div class="row gap wrap"><button class="btn" id="btnDcTest">ENVIAR FICHA DE PRUEBA</button><span class="muted small" id="dcLast"></span></div>
         </div>
       </div>
+      <div class="subsec" data-sub="quiz">
+        <div class="panel">
+          <div class="panel-h"><span>STAR CITIZEN QUIZ! · PRESENTADORA</span><span class="chip" id="qzChip">APAGADO</span></div>
+          <p class="muted">Con el puente encendido, <span class="ai-name">Nova</span> presenta el concurso de STAR CITIZEN QUIZ!: lee las preguntas, cuenta el tiempo y anuncia respuestas, podio y ganadores. QUIZ! le manda las frases ya escritas y <span class="ai-name">Nova</span> solo las dice: no pasan por la IA, el chat de Twitch no puede darle órdenes y <span class="ai-name">Nova</span> no decide nada del concurso.</p>
+          <p class="muted small">Solo escucha en este PC (127.0.0.1) y solo responde a quien tenga la clave de emparejamiento. La clave no se enseña en pantalla (la ventana puede salir en directo) ni va en las copias de seguridad.</p>
+          <div class="field"><label>Encender el puente<small>Apagado, QUIZ! funciona igual con sus propias frases</small></label><div class="ctl"><span class="switch"><input type="checkbox" id="qzOn"><i></i></span></div></div>
+          <div class="field"><label>Puerto local<small>El mismo que pongas en QUIZ! (2957 de fábrica)</small></label><div class="ctl"><input type="number" id="qzPort" min="1024" max="65535" step="1"></div></div>
+          <div class="row gap wrap"><button class="btn pri" id="btnQzCopy">COPIAR LA CLAVE</button><button class="btn" id="btnQzNew">NUEVA CLAVE</button><button class="btn" id="btnQzTest">PROBAR LA VOZ</button></div>
+          <p class="muted small" id="qzMsg"></p>
+          <p class="muted small">En STAR CITIZEN QUIZ!: <b>NOVA-AI › Emparejar</b>, pega la clave y pon el mismo puerto.</p>
+        </div>
+      </div>
       <div class="subsec" data-sub="copias">
       <div class="panel">
         <div class="panel-h"><span>COPIA DE SEGURIDAD</span><span class="hint">Nunca lleva tus claves de IA</span></div>
@@ -999,6 +1012,7 @@
 <script src="/v20.js"></script>
 <script src="/v21.js"></script>
 <script src="/v216.js"></script>
+<script src="/quiz.js"></script>
 <script src="/tour.js"></script>
 </body>
 </html>
