@@ -44,7 +44,7 @@ FAIL_LIMIT = 10  # intentos con la clave mal en un minuto antes de bloquear
 FAIL_BLOCK_S = 60
 ID_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
 KIND_RE = re.compile(r"^[a-z0-9_]{1,32}$")
-CTRL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f​-‏ -‮⁦-⁩﻿]")
+CTRL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]")
 
 
 def new_key() -> str:

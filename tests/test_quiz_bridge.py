@@ -100,7 +100,7 @@ class HandleTests(unittest.TestCase):
         bad = [b"no json", b"[]", json.dumps({"v": 2, "id": "a", "texto": "x"}).encode(),
                json.dumps({"v": 1, "id": "con espacios", "texto": "x"}).encode(),
                json.dumps({"v": 1, "id": "a", "texto": "x" * (qb.MAX_TEXT + 1)}).encode(),
-               json.dumps({"v": 1, "id": "a", "texto": "\u0000​  "}).encode(),
+               json.dumps({"v": 1, "id": "a", "texto": "\u0000\u200b  "}).encode(),
                json.dumps({"v": 1, "id": "a", "tipo": "<script>", "texto": "x"}).encode()]
         for body in bad:
             self.assertEqual(r.bridge.handle("POST", "/quiz/v1/decir", h, body)[0], 400, body)
@@ -110,7 +110,7 @@ class HandleTests(unittest.TestCase):
 
     def test_cleans_control_characters(self):
         r = Rig()
-        r.say("Hola‮\n\tciudadanos\u0007")
+        r.say("Hola\u202e\n\tciudadanos\u0007")
         self.assertEqual(r.said, ["Hola ciudadanos"])
 
     def test_duplicate_ids_are_spoken_once(self):
