@@ -40,7 +40,7 @@ Todas las peticiones llevan la cabecera `Authorization: Bearer <clave>`. Las res
 Devuelve:
 
 ```json
-{"ok": true, "protocolo": 1, "app": "NOVA AI", "version": "2.1.8", "hablando": false}
+{"ok": true, "protocolo": 1, "app": "NOVA AI", "version": "2.1.8", "hablando": false, "volumen_frase": true}
 ```
 
 ### `POST /quiz/v1/decir`
@@ -56,6 +56,8 @@ Campos:
 - `id`: de 1 a 64 caracteres entre `A-Z a-z 0-9 _ . : -`. Un `id` repetido no se vuelve a decir.
 - `tipo`: de 1 a 32 caracteres entre `a-z 0-9 _`. Solo se usa para el registro.
 - `texto`: de 1 a 400 caracteres, en el idioma en que se debe decir.
+- `volumen`: entero opcional de 0 a 100 (100 por defecto). Solo se envía si `estado` anuncia `volumen_frase: true`. Se multiplica por el volumen general de NOVA, sin modificarlo. Cero no encola audio. Solo afecta a frases nuevas; no interrumpe audio ya aceptado.
+- Si el puente antiguo no anuncia la capacidad, el cliente debe omitir el campo para volumen 100 o abstenerse de enviar la frase. Nunca asumir que un puente antiguo aplicará una atenuación.
 
 Respuestas:
 
