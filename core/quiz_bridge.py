@@ -116,10 +116,12 @@ class QuizBridge:
     """Servidor local del puente. `speak(texto)` dice la frase; `silence()` calla; `speaking()` → bool."""
 
     def __init__(self, settings, speak: Callable[[str], None], silence: Callable[[], None],
-                 speaking: Callable[[], bool], version: str = "") -> None:
+                 speaking: Callable[[], bool], version: str = "",
+                 speak_with_gain: Callable[[str, float], None] | None = None) -> None:
         self.settings = settings
         self.speak, self.silence, self.speaking = speak, silence, speaking
         self.version = version
+        self.speak_with_gain = speak_with_gain
         self._lock = threading.Lock()
         self._httpd: _Server | None = None
         self._port = 0
@@ -253,7 +255,7 @@ class QuizBridge:
             return 401, {"ok": False, "error": "Clave de emparejamiento incorrecta"}
         if method == "GET" and path == "/quiz/v1/estado":
             return 200, {"ok": True, "protocolo": PROTOCOL, "app": "NOVA AI", "version": self.version,
-                         "hablando": bool(self.speaking())}
+                         "hablando": bool(self.speaking()), "volumen_frase": self.speak_with_gain is not None}
         if method != "POST" or path not in ("/quiz/v1/decir", "/quiz/v1/callar"):
             return 404, {"ok": False, "error": "No existe"}
         if (headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
@@ -263,6 +265,11 @@ class QuizBridge:
             return 200, {"ok": True}
         try:
             rid, kind, text = parse_say(body)
+            volume = json.loads(body.decode('utf-8')).get('volumen', 100)
+            if type(volume) is not int or not 0 <= volume <= 100:
+                raise ValueError('Volumen no válido')
+            if volume != 100 and self.speak_with_gain is None:
+                raise ValueError('Volumen individual no disponible')
         except ValueError as e:
             self.rejected += 1
             return 400, {"ok": False, "error": str(e)}
@@ -275,7 +282,10 @@ class QuizBridge:
                 return 429, {"ok": False, "error": "Demasiadas frases seguidas"}
             self.said += 1
             self.last_at, self.last_kind = time.time(), kind
-        self.speak(text)
+        if self.speak_with_gain is not None:
+            self.speak_with_gain(text, volume / 100.0)
+        else:
+            self.speak(text)
         return 202, {"ok": True}
 
     def _handler(self):
