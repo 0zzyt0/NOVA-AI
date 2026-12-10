@@ -115,7 +115,8 @@ def main() -> None:
     from core.quiz_bridge import QuizBridge
 
     quiz_bridge = QuizBridge(settings, speak=nova.say_external, silence=nova.tts.stop,
-                             speaking=nova.tts.busy, version=VERSION)
+                             speaking=nova.tts.busy, version=VERSION,
+                             speak_with_gain=nova.say_external)
     server.quiz_bridge = quiz_bridge
     try:
         quiz_bridge.apply()
