@@ -1736,7 +1736,7 @@ class Nova:
             self._say(text)
             self._chatter = True
 
-    def _say(self, text: str, model: str = "", spoken: str | None = None, translated: bool = False) -> None:
+    def _say(self, text: str, model: str = "", spoken: str | None = None, translated: bool = False, gain: float = 1.0) -> None:
         """text: lo que sale en la cabina; spoken: lo que se dice en voz alta, si es distinto.
         En otro idioma, lo que no viene de la IA (que ya contesta en el idioma del piloto) se traduce."""
         if not text:
@@ -1749,12 +1749,12 @@ class Nova:
         if self._tint != "base" and time.time() < self._tint_until:
             self._tint_hold = True
         self.on_message(self.settings.get("nombre_asistente"), text + (f"   ·{model}" if model else ""))
-        self.tts.say(spoken or text)
+        self.tts.say(spoken or text, gain=gain)
 
-    def say_external(self, text: str) -> None:
+    def say_external(self, text: str, gain: float = 1.0) -> None:
         """Frase ya escrita por otra aplicación de este PC (puente con STAR CITIZEN QUIZ!).
         Solo se dice y se enseña en la cabina: no pasa por la IA ni ejecuta nada. Ya viene en el idioma bueno."""
-        self._say(text, translated=True)
+        self._say(text, translated=True, gain=gain)
 
     # ----------------------------------------------------------------- otros
     def preview_voice(self) -> bool:

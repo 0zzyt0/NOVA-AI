@@ -152,6 +152,35 @@ class HandleTests(unittest.TestCase):
         self.assertFalse(r.bridge.listening)
 
 
+class CommentaryVolumeTests(unittest.TestCase):
+    def test_gain_is_per_phrase_and_default_remains_full(self):
+        r = Rig(volumen=0.8)
+        calls = []
+        r.bridge.speak_with_gain = lambda text, gain: calls.append((text, gain))
+        code, status = r.bridge.handle("GET", "/quiz/v1/estado", r.headers(), b"")
+        self.assertEqual(code, 200)
+        self.assertTrue(status["volumen_frase"])
+        for i, volume in enumerate((25, 0, 100)):
+            body = json.dumps({"v": 1, "id": f"gain{i}", "texto": "Prueba",
+                               "volumen": volume}).encode()
+            self.assertEqual(r.bridge.handle("POST", "/quiz/v1/decir", r.headers(), body)[0], 202)
+        self.assertEqual(r.say(rid="default")[0], 202)
+        self.assertEqual(calls, [("Prueba", .25), ("Prueba", 0), ("Prueba", 1),
+                                 ("Hola, ciudadanos", 1)])
+        self.assertEqual(r.settings.get("volumen"), .8)
+        self.assertEqual(r.settings.saves, 1)  # pairing key only
+
+    def test_rejects_invalid_gain_and_unsupported_gain_without_speaking(self):
+        r = Rig()
+        headers = r.headers()
+        for volume in (-1, 101, 2.5, True, "50", None, 50):
+            body = json.dumps({"v": 1, "id": "gain", "texto": "Prueba",
+                               "volumen": volume}).encode()
+            self.assertEqual(r.bridge.handle("POST", "/quiz/v1/decir", headers, body)[0], 400)
+        self.assertEqual(r.said, [])
+        self.assertEqual(r.say(rid="gain")[0], 202)
+
+
 class ServerTests(unittest.TestCase):
     def test_off_by_default(self):
         r = Rig()

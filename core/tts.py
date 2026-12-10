@@ -350,7 +350,7 @@ class TextToSpeech:
         self.settings = settings
         self.on_start, self.on_end = on_start, on_end
         self.out = AudioOut(settings)
-        self._text_q: "queue.Queue[tuple[int, str]]" = queue.Queue()
+        self._text_q: "queue.Queue[tuple[int, str, bool, bool, float]]" = queue.Queue()
         self._generation = 0  # cambia al interrumpir: descarta lo pendiente
         self._synthesizing = False
         self._piper = None
@@ -361,7 +361,11 @@ class TextToSpeech:
         threading.Thread(target=self._watch_loop, daemon=True, name="tts-watch").start()
 
     # ------------------------------------------------------------------ público
-    def say(self, text: str) -> None:
+    def say(self, text: str, gain: float = 1.0) -> None:
+        if not 0.0 <= gain <= 1.0:
+            raise ValueError('Invalid speech gain')
+        if gain == 0.0:
+            return
         text = speakable(text)
         try:  # v2.0: nombres del juego con pronunciación inglesa
             from .i18n import lang
@@ -375,7 +379,7 @@ class TextToSpeech:
             gen = self._generation
             parts = split_sentences(text)
             for i, s in enumerate(parts):  # primera/última: el chasquido de radio solo al empezar y al acabar
-                self._text_q.put((gen, s, i == 0, i == len(parts) - 1))
+                self._text_q.put((gen, s, i == 0, i == len(parts) - 1, gain))
 
     def stop(self) -> None:
         """Calla inmediatamente. Seguro desde cualquier hilo."""
@@ -491,13 +495,13 @@ class TextToSpeech:
     # ------------------------------------------------------------------- hilos
     def _synth_loop(self) -> None:
         while True:
-            gen, text, first, last = self._text_q.get()
+            gen, text, first, last, gain = self._text_q.get()
             if gen != self._generation:
                 continue
             self._synthesizing = True
             try:
                 samples, rate = self.synthesize(text, first, last)
-                self.out.push(samples, rate, still_valid=lambda: gen == self._generation)
+                self.out.push(samples * gain, rate, still_valid=lambda: gen == self._generation)
             except Exception as e:
                 log.error("No pude hablar: %s", e)
             finally:
